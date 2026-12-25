@@ -69,12 +69,21 @@ class WorkoutLog:
                 self.save_workouts()
                 return True
             return False
+    def get_stats(self) -> tuple[int, float]:
+        total_sets = 0
+        total_volume = 0.0
+        for ex in self.exercises:
+            total_sets = total_sets + ex.sets
+            weight = getattr(ex, "weight", 0)
+            total_volume += ex.sets * ex.reps * weight
+        return total_sets, total_volume
 log = WorkoutLog()
 while True:
     print("1 - Показать все упражнения",
           "\n2 - Добавить упражнения",
           "\n3 - Удалить упражнения",
           "\n4 - Экспорт в CVS",
+          "\n5 - Статистика тренировоки",
           "\n0 - Выход")
     choice = input("Выберите действие: ").strip()
     if choice == "1":
@@ -102,5 +111,8 @@ while True:
     if choice == "4":
         log.export_to_csv()
         print("Сохранено в workouts.csv")
+    if choice == "5":
+        sets, volume = log.get_stats()
+        print(f"Всего подходов: {sets} | Общий тоннаж: {volume} кг")
     if choice == "0":
         break
