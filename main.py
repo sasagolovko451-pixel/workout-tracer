@@ -58,7 +58,7 @@ class WorkoutLog:
     def export_to_csv(self, filename: str = "workouts.csv"):
         with open(filename, "w", newline="", encoding="utf-8")as file:
             writer=csv.writer(file)
-            writer.writerow(["Тип", "Название", "Подходы", "Повторения", "Вес"])
+            writer.writerow(["Type", "Name", "Sets", "Reps", "Weight"])
             for ex in self.exercises:
                 weight = getattr(ex, "weight", 0)
                 writer.writerow([ex.to_dict()["type"], ex.name, ex.sets, ex.reps, weight])
@@ -79,40 +79,41 @@ class WorkoutLog:
         return total_sets, total_volume
 log = WorkoutLog()
 while True:
-    print("1 - Показать все упражнения",
-          "\n2 - Добавить упражнения",
-          "\n3 - Удалить упражнения",
-          "\n4 - Экспорт в CVS",
-          "\n5 - Статистика тренировоки",
-          "\n0 - Выход")
-    choice = input("Выберите действие: ").strip()
+    print(
+          "\n1 - Show all exercises",
+          "\n2 - Add exercises",
+          "\n3 - Delete exercise",
+          "\n4 - Export to CVS",
+          "\n5 - Workout stats",
+          "\n0 - Exit")
+    choice = input("Choose an action: ").strip()
     if choice == "1":
         if not log.exercises:
-            print("Список пуст")
+            print("The list is empty")
         else:
             for ex in log.exercises:
                 print(ex)
     if choice == "2":
-        name = input("Введите название упражнения: ").strip().lower()
-        sets = int(input("Ведите количество подходов: "))
-        reps = int(input("Ведите количество повоторов: "))
-        has_weight = input("С дополнительным весом? (да|нет)").strip().lower()
-        if has_weight == "да":
-            weight = float(input("Введите вес: "))
+        name = input("Enter exercise name: ").strip()
+        sets = int(input("Enter number of sets: "))
+        reps = int(input("Enter number of reps: "))
+        has_weight = input("Additional weight? (yes/no)").strip().lower()
+        if has_weight in "yes, y":
+            weight = float(input("Enter weight (kg): "))
             log.add_exercise(WeightedExercise(name, sets, reps, weight))
         else:
             log.add_exercise(Exercise(name, sets, reps))
     if choice == "3":
-        name = input("Введите название: ").strip().lower()
+        name = input("Enter exercise name: ").strip()
         if log.delete_exercise(name):
-            print("Удалено!")
+            print("Delete!")
         else:
-            print("Не найдено")
+            print("Not found")
     if choice == "4":
         log.export_to_csv()
-        print("Сохранено в workouts.csv")
+        print("Exported in workouts.csv")
     if choice == "5":
         sets, volume = log.get_stats()
-        print(f"Всего подходов: {sets} | Общий тоннаж: {volume} кг")
+        print(f"Total sets: {sets} | Total volume: {volume} kg")
     if choice == "0":
         break
