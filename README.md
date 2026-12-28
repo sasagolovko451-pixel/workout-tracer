@@ -1,4 +1,4 @@
-# Workout Tracker CLI
+# Workout Tracker CLI v1.0
 
 A command-line workout tracking application written in Python. It allows users to log bodyweight and weighted exercises, manage their workout history, and export reports to CSV.
 
