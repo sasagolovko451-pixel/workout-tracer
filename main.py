@@ -94,15 +94,19 @@ while True:
             for ex in log.exercises:
                 print(ex)
     if choice == "2":
-        name = input("Enter exercise name: ").strip()
-        sets = int(input("Enter number of sets: "))
-        reps = int(input("Enter number of reps: "))
-        has_weight = input("Additional weight? (yes/no)").strip().lower()
-        if has_weight in "yes, y":
-            weight = float(input("Enter weight (kg): "))
-            log.add_exercise(WeightedExercise(name, sets, reps, weight))
-        else:
-            log.add_exercise(Exercise(name, sets, reps))
+        try:
+            name = input("Enter exercise name: ").strip()
+            sets = int(input("Enter number of sets: "))
+            reps = int(input("Enter number of reps: "))
+            has_weight = input("Additional weight? (yes/no)").strip().lower()
+            if has_weight in "yes, y":
+                weight = float(input("Enter weight (kg): "))
+                log.add_exercise(WeightedExercise(name, sets, reps, weight))
+            else:
+                log.add_exercise(Exercise(name, sets, reps))
+            print("Exercise added!")
+        except ValueError:
+            print("Error: sets, reps, and weight must be numbers!")
     if choice == "3":
         name = input("Enter exercise name: ").strip()
         if log.delete_exercise(name):
